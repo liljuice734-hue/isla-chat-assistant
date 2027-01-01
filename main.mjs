@@ -1,0 +1,3 @@
+import { Chat } from "./app/chat.js"; import { serve } from "./app/server.js";
+const { DATABASE = "chat.db", STAFF_PASSWORD, HOST = "127.0.0.1", PORT = "8210", HTTPS } = process.env, x = new Chat(DATABASE); if (STAFF_PASSWORD) x.setPassword(STAFF_PASSWORD); else if (!x.get("SELECT 1 FROM settings WHERE name = 'password'")) { console.error("Set STAFF_PASSWORD for the first start (10 characters or more)."); process.exit(1); }
+x.tidy(); setInterval(() => x.tidy(), 3600000).unref(); serve(x, { https: HTTPS === "1" }).listen(+PORT, HOST, () => console.log(`Chat: http://${HOST}:${PORT}   Staff: http://${HOST}:${PORT}/staff`));
